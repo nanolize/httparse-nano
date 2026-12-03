@@ -1,27 +1,26 @@
-use core::convert::TryInto;
+use core::marker::PhantomData;
+use core::slice;
 
+// Invariant: start <= cursor <= end, all inside (or one past) the same slice.
+// `start` is the window start: the position of the last commit.
 #[allow(missing_docs)]
 pub struct Bytes<'a> {
     start: *const u8,
-    end: *const u8,
-    /// INVARIANT: start <= cursor && cursor <= end
     cursor: *const u8,
-    phantom: core::marker::PhantomData<&'a ()>,
+    end: *const u8,
+    phantom: PhantomData<&'a [u8]>,
 }
 
 #[allow(missing_docs)]
 impl<'a> Bytes<'a> {
     #[inline]
     pub fn new(slice: &'a [u8]) -> Bytes<'a> {
-        let start = slice.as_ptr();
-        // SAFETY: obtain pointer to slice end; start points to slice start.
-        let end = unsafe { start.add(slice.len()) };
-        let cursor = start;
+        let range = slice.as_ptr_range();
         Bytes {
-            start,
-            end,
-            cursor,
-            phantom: core::marker::PhantomData,
+            start: range.start,
+            cursor: range.start,
+            end: range.end,
+            phantom: PhantomData,
         }
     }
 
@@ -32,59 +31,42 @@ impl<'a> Bytes<'a> {
 
     #[inline]
     pub fn peek(&self) -> Option<u8> {
-        if self.cursor < self.end {
-            // SAFETY:  bounds checked
-            Some(unsafe { *self.cursor })
-        } else {
-            None
-        }
+        self.as_ref().first().copied()
     }
 
-    /// Peek at byte `n` ahead of cursor
-    ///
     /// # Safety
     ///
-    /// Caller must ensure that `n <= self.len()`, otherwise `self.cursor.add(n)` is UB.
-    /// That means there are at least `n-1` bytes between `self.cursor` and `self.end`
-    /// and `self.cursor.add(n)` is either `self.end` or points to a valid byte.
+    /// `n <= self.len()`.
     #[inline]
     pub unsafe fn peek_ahead(&self, n: usize) -> Option<u8> {
         debug_assert!(n <= self.len());
-        // SAFETY: by preconditions
-        let p = unsafe { self.cursor.add(n) };
-        if p < self.end {
-            // SAFETY: by preconditions, if this is not `self.end`,
-            // then it is safe to dereference
-            Some(unsafe { *p })
-        } else {
-            None
-        }
+        self.as_ref().get(n).copied()
     }
 
     #[inline]
     pub fn peek_n<const N: usize>(&self) -> Option<[u8; N]> {
-        self.as_ref().get(..N)?.try_into().ok()
+        if self.len() < N {
+            return None;
+        }
+        // SAFETY: at least N bytes are readable at the cursor, and arrays of u8 have alignment 1.
+        Some(unsafe { *self.cursor.cast::<[u8; N]>() })
     }
 
-    /// Advance by 1, equivalent to calling `advance(1)`.
-    ///
     /// # Safety
     ///
-    /// Caller must ensure that Bytes hasn't been advanced/bumped by more than [`Bytes::len()`].
+    /// The cursor is not at the end.
     #[inline]
     pub unsafe fn bump(&mut self) {
         self.advance(1)
     }
 
-    /// Advance cursor by `n`
-    ///
     /// # Safety
     ///
-    /// Caller must ensure that Bytes hasn't been advanced/bumped by more than [`Bytes::len()`].
+    /// `n <= self.len()`.
     #[inline]
     pub unsafe fn advance(&mut self, n: usize) {
+        debug_assert!(n <= self.len());
         self.cursor = self.cursor.add(n);
-        debug_assert!(self.cursor <= self.end, "overflow");
     }
 
     #[inline]
@@ -94,27 +76,22 @@ impl<'a> Bytes<'a> {
 
     #[inline]
     pub fn is_empty(&self) -> bool {
-        self.len() == 0
+        self.cursor == self.end
     }
 
     #[inline]
     pub fn slice(&mut self) -> &'a [u8] {
-        // SAFETY: not moving position at all, so it's safe
-        let slice = unsafe { slice_from_ptr_range(self.start, self.cursor) };
-        self.commit();
-        slice
+        // SAFETY: skipping nothing is always in range.
+        unsafe { self.slice_skip(0) }
     }
 
-    // TODO: this is an anti-pattern, should be removed
-    /// Deprecated. Do not use!
     /// # Safety
     ///
-    /// Caller must ensure that `skip` is at most the number of advances (i.e., `bytes.advance(3)`
-    /// implies a skip of at most 3).
+    /// `skip <= self.pos()`.
     #[inline]
     pub unsafe fn slice_skip(&mut self, skip: usize) -> &'a [u8] {
-        debug_assert!(skip <= self.cursor.offset_from(self.start) as usize);
-        let head = slice_from_ptr_range(self.start, self.cursor.sub(skip));
+        debug_assert!(skip <= self.pos());
+        let head = slice::from_raw_parts(self.start, self.pos() - skip);
         self.commit();
         head
     }
@@ -126,7 +103,7 @@ impl<'a> Bytes<'a> {
 
     /// # Safety
     ///
-    /// see [`Bytes::advance`] safety comment.
+    /// `n <= self.len()`.
     #[inline]
     pub unsafe fn advance_and_commit(&mut self, n: usize) {
         self.advance(n);
@@ -150,11 +127,10 @@ impl<'a> Bytes<'a> {
 
     /// # Safety
     ///
-    /// Must ensure invariant `bytes.start() <= ptr && ptr <= bytes.end()`.
+    /// `self.start() <= ptr && ptr <= self.end()`.
     #[inline]
     pub unsafe fn set_cursor(&mut self, ptr: *const u8) {
-        debug_assert!(ptr >= self.start);
-        debug_assert!(ptr <= self.end);
+        debug_assert!(self.start <= ptr && ptr <= self.end);
         self.cursor = ptr;
     }
 }
@@ -162,18 +138,9 @@ impl<'a> Bytes<'a> {
 impl AsRef<[u8]> for Bytes<'_> {
     #[inline]
     fn as_ref(&self) -> &[u8] {
-        // SAFETY: not moving position at all, so it's safe
-        unsafe { slice_from_ptr_range(self.cursor, self.end) }
+        // SAFETY: cursor..end lies inside the slice the cursor was made from.
+        unsafe { slice::from_raw_parts(self.cursor, self.len()) }
     }
-}
-
-/// # Safety
-///
-/// Must ensure start and end point to the same memory object to uphold memory safety.
-#[inline]
-unsafe fn slice_from_ptr_range<'a>(start: *const u8, end: *const u8) -> &'a [u8] {
-    debug_assert!(start <= end);
-    core::slice::from_raw_parts(start, end as usize - start as usize)
 }
 
 impl Iterator for Bytes<'_> {
@@ -181,15 +148,9 @@ impl Iterator for Bytes<'_> {
 
     #[inline]
     fn next(&mut self) -> Option<u8> {
-        if self.cursor < self.end {
-            // SAFETY: bounds checked dereference
-            unsafe {
-                let b = *self.cursor;
-                self.bump();
-                Some(b)
-            }
-        } else {
-            None
-        }
+        let b = self.peek()?;
+        // SAFETY: peek found a byte at the cursor.
+        unsafe { self.bump() };
+        Some(b)
     }
 }

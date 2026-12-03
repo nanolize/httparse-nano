@@ -2,5 +2,5 @@
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
-    httparse::parse_chunk_size(data);
+    let _ = httparse::parse_chunk_size(data);
 });
