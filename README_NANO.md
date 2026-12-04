@@ -1,13 +1,13 @@
 # httparse-nano
 
-[![nanolized by nanolize](https://img.shields.io/badge/nanolized_by-nanolize-76B900?style=flat&labelColor=050607)](https://nanolize.github.io/nanolize-project-page/)
+[![nanolized by nanolize](https://img.shields.io/badge/nanolized_by-nanolize-76B900?style=flat&labelColor=050607)](https://nvlabs.github.io/nanolize/)
 [![Upstream](https://img.shields.io/badge/upstream-seanmonstar%2Fhttparse%40a0fa552e-050607?style=flat&labelColor=16181B)](https://github.com/seanmonstar/httparse/tree/a0fa552e4e0fa9a5914a736ef3a556748fef709b)
 [![Source Tokens](https://img.shields.io/badge/source_tokens-%E2%88%9245.7%25-76B900?style=flat&labelColor=050607)](#2-size--scope-breakdown)
 [![Behavior Checks](https://img.shields.io/badge/behavior_checks-22%2F22_pass-76B900?style=flat&labelColor=050607)](#3-verification--benchmarks)
 [![License](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4C7614?style=flat&labelColor=050607)](LICENSE-MIT)
-[![Verification Demo](https://img.shields.io/badge/demo-verification_report-76B900?style=flat&labelColor=050607)](https://nanolize.github.io/nanolize-project-page/results/httparse/)
+[![Verification Demo](https://img.shields.io/badge/demo-verification_report-76B900?style=flat&labelColor=050607)](https://nvlabs.github.io/nanolize/results/httparse/)
 
-A [*nanolize*](https://nanolize.github.io/nanolize-project-page/) rewrite of [`seanmonstar/httparse`](https://github.com/seanmonstar/httparse/tree/a0fa552e4e0fa9a5914a736ef3a556748fef709b) at commit `a0fa552e` — **45.7% fewer source tokens** excluding embedded inline `#[cfg(test)]` modules (**−67.0%** as raw job-reported tokens), keeping all **9 / 9 capabilities** and passing all **22 / 22 frozen behavior checks** and **1 / 1 installation check**.
+A [*nanolize*](https://nvlabs.github.io/nanolize/) rewrite of [`seanmonstar/httparse`](https://github.com/seanmonstar/httparse/tree/a0fa552e4e0fa9a5914a736ef3a556748fef709b) at commit `a0fa552e` — **45.7% fewer source tokens** excluding embedded inline `#[cfg(test)]` modules (**−67.0%** as raw job-reported tokens), keeping all **9 / 9 capabilities** and passing all **22 / 22 frozen behavior checks** and **1 / 1 installation check**.
 
 > The original upstream README is preserved in [`README.md`](README.md). To inspect the exact rewrite diff against the upstream snapshot, run `git diff 261b6528 11e9648b` (the upstream snapshot and the rewrite, the first two commits of this repository).
 
@@ -29,8 +29,9 @@ A [*nanolize*](https://nanolize.github.io/nanolize-project-page/) rewrite of [`s
 | **Installation Checks** | **1 / 1 passed** (`cargo build` / library compile & check) |
 | **Performance Criteria** | Not measured (`performance=off`) |
 | **Run Status** | `completed_with_gaps` (see [Section 4](#4-verification-scope--known-gaps)) |
+| **Run Cost & Wall Time** | `$58.73` · `56min` |
 | **Harness & Agent** | *nanolize* (`main@e79de5dd`, v0.8.0) · Claude Fable 5.2 (`effort=high`, `scope=all`, `unattended=on`, `pair=on`, `parallel=on`, `untested=rewrite`) · `2026-12-02` |
-| **Interactive Demo** | [nanolize.github.io/nanolize-project-page/results/httparse/](https://nanolize.github.io/nanolize-project-page/results/httparse/) |
+| **Interactive Demo** | [nvlabs.github.io/nanolize/results/httparse/](https://nvlabs.github.io/nanolize/results/httparse/) |
 
 ---
 
@@ -61,10 +62,11 @@ Measured across source and configuration files (excluding external `tests/`; tik
 | **Frozen behavior checks** | **22 / 22 pass** | `784` test cases (`14` designed test files + `4` scenario files with `76` cases under `tests/nanolize_contracts/`) |
 | **Installation checks** | **1 / 1 pass** | Crate compiles and checks cleanly via Cargo |
 | **Performance criteria** | Not measured | `performance=off` for the 2026-12-02 benchmark batch |
+| **Run cost & wall time** | `$58.73` · `56min` | End-to-end *nanolize* rewrite run |
 
 ### 3.2 Project-Page Demo Reference
 
-- The interactive demo at [nanolize.github.io/nanolize-project-page/results/httparse/](https://nanolize.github.io/nanolize-project-page/results/httparse/) verifies **6 / 6 byte-identical** parse outputs (GET request, split POST, 404 response, refused messages, chunk sizes, `ParserConfig` switches) on the code of this repository against commit `a0fa552e`, and times six parsing benchmarks: the nano parser runs at `0.50×`–`0.97×` of the original's speed (`0.67×` on a browser's GET request, `0.50×` on 128 short header lines).
+- The interactive demo at [nvlabs.github.io/nanolize/results/httparse/](https://nvlabs.github.io/nanolize/results/httparse/) verifies **6 / 6 byte-identical** parse outputs (GET request, split POST, 404 response, refused messages, chunk sizes, `ParserConfig` switches) on the code of this repository against commit `a0fa552e`, and times six parsing benchmarks: the nano parser runs at `0.50×`–`0.97×` of the original's speed (`0.67×` on a browser's GET request, `0.50×` on 128 short header lines).
 
 ---
 
@@ -140,9 +142,9 @@ cargo bench
 
 ## 7. About *nanolize*, License & Citation
 
-[*nanolize*](https://nanolize.github.io/nanolize-project-page/) rewrites a repository from scratch into a nano one — cutting code tokens while preserving selected behaviors under frozen verification.
+[*nanolize*](https://nvlabs.github.io/nanolize/) rewrites a repository from scratch into a nano one — cutting code tokens while preserving selected behaviors under frozen verification.
 
-- **Project Page**: [nanolize.github.io/nanolize-project-page/](https://nanolize.github.io/nanolize-project-page/)
+- **Project Page**: [nvlabs.github.io/nanolize/](https://nvlabs.github.io/nanolize/)
 - **Documentation**: [ggeeyyi.github.io/nanolize-docs/](https://ggeeyyi.github.io/nanolize-docs/)
 - **Organization**: [github.com/nanolize](https://github.com/nanolize)
 

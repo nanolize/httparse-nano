@@ -1,8 +1,8 @@
 > [!IMPORTANT]
-> **This repository is a [*nanolized*](https://nanolize.github.io/nanolize-project-page/) rewrite of [`seanmonstar/httparse`](https://github.com/seanmonstar/httparse/tree/a0fa552e4e0fa9a5914a736ef3a556748fef709b)** (`a0fa552e`).
+> **This repository is a [*nanolized*](https://nvlabs.github.io/nanolize/) rewrite of [`seanmonstar/httparse`](https://github.com/seanmonstar/httparse/tree/a0fa552e4e0fa9a5914a736ef3a556748fef709b)** (`a0fa552e`).
 > **−45.7% source tokens** excl. inline tests (`−67.0%` job-reported `37,092 → 12,250`) · **9 / 9 capabilities kept** (`scope=all`) · **22 / 22 frozen behavior checks pass** · **1 / 1 installation check passes**
 >
-> 👉 **Read [`README_NANO.md`](README_NANO.md)** for full nanolization metrics, verification evidence, differences from upstream, and known gaps, or view the **[interactive verification demo](https://nanolize.github.io/nanolize-project-page/results/httparse/)**.
+> 👉 **Read [`README_NANO.md`](README_NANO.md)** for full nanolization metrics, verification evidence, differences from upstream, and known gaps, or view the **[interactive verification demo](https://nvlabs.github.io/nanolize/results/httparse/)**.
 > The original upstream README is preserved below.
 
 ---
