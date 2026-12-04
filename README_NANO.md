@@ -9,7 +9,7 @@
 
 A [*nanolize*](https://nanolize.github.io/nanolize-project-page/) rewrite of [`seanmonstar/httparse`](https://github.com/seanmonstar/httparse/tree/a0fa552e4e0fa9a5914a736ef3a556748fef709b) at commit `a0fa552e` — **45.7% fewer source tokens** excluding embedded inline `#[cfg(test)]` modules (**−67.0%** as raw job-reported tokens), keeping all **9 / 9 capabilities** and passing all **22 / 22 frozen behavior checks** and **1 / 1 installation check**.
 
-> The original upstream README is preserved in [`README.md`](README.md). To inspect the exact rewrite diff against the upstream snapshot, run `git diff HEAD~1 HEAD`.
+> The original upstream README is preserved in [`README.md`](README.md). To inspect the exact rewrite diff against the upstream snapshot, run `git diff 261b6528 11e9648b` (the upstream snapshot and the rewrite, the first two commits of this repository).
 
 ---
 
@@ -62,9 +62,9 @@ Measured across source and configuration files (excluding external `tests/`; tik
 | **Installation checks** | **1 / 1 pass** | Crate compiles and checks cleanly via Cargo |
 | **Performance criteria** | Not measured | `performance=off` for the 2026-12-02 benchmark batch |
 
-### 3.2 Companion Demo Reference
+### 3.2 Project-Page Demo Reference
 
-- The interactive demo at [nanolize.github.io/nanolize-project-page/results/httparse/](https://nanolize.github.io/nanolize-project-page/results/httparse/) verifies **6 / 6 byte-identical** parse outputs (GET request, split POST, 404 response, refused messages, chunk sizes, `ParserConfig` switches) and Criterion AVX2 benchmarks (`0.89×`–`1.08×` on a companion run from commit `a0fa552e`).
+- The interactive demo at [nanolize.github.io/nanolize-project-page/results/httparse/](https://nanolize.github.io/nanolize-project-page/results/httparse/) verifies **6 / 6 byte-identical** parse outputs (GET request, split POST, 404 response, refused messages, chunk sizes, `ParserConfig` switches) on the code of this repository against commit `a0fa552e`, and times six parsing benchmarks: the nano parser runs at `0.50×`–`0.97×` of the original's speed (`0.67×` on a browser's GET request, `0.50×` on 128 short header lines).
 
 ---
 
@@ -134,7 +134,7 @@ cargo bench
 - **Consolidated modules**: `src/macros.rs` was folded into the rewritten parser modules (`12 → 11` non-kept code files); inline `#[cfg(test)]` unit tests in `src/lib.rs` were replaced by external frozen contract tests under `tests/nanolize_contracts/`.
 - **Non-functional repo files trimmed**: `.github/` workflows were removed during nanolization.
 - **Preserved documentation**: Upstream [`README.md`](README.md) is kept at the repository root with a top notice linking here, and [`LICENSE-MIT`](LICENSE-MIT) / [`LICENSE-APACHE`](LICENSE-APACHE) are preserved verbatim.
-- **Inspecting exact changes**: Commit 1 (`HEAD~1`) is the unmodified upstream snapshot at `a0fa552e`; Commit 2 (`HEAD`) applies the nanolized rewrite and documentation.
+- **Inspecting exact changes**: Commit 1 (`261b6528`) is the unmodified upstream snapshot at `a0fa552e`; Commit 2 (`11e9648b`) applies the nanolized rewrite and documentation. Later commits change this document only.
 
 ---
 
