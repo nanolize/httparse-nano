@@ -27,7 +27,7 @@ A [*nanolize*](https://nvlabs.github.io/nanolize/) rewrite of [`seanmonstar/http
 | **Kept Verbatim** | `6` files · `6,689` tokens (byte-identical to upstream, incl. `simd-x86` & benchmark) |
 | **Behavior Checks** | **22 / 22 passed** (`784` test cases; `14` designed test files + `4` scenario files = `18` files under `tests/nanolize_contracts/`) |
 | **Installation Checks** | **1 / 1 passed** (`cargo build` / library compile & check) |
-| **Performance Criteria** | Not measured (`performance=off`) |
+| **Performance Criteria** | Not measured |
 | **Run Status** | `completed_with_gaps` (see [Section 4](#4-verification-scope--known-gaps)) |
 | **Rewrite cost and wall time** | `$58.73` · `56min` |
 | **Interactive Demo** | [nvlabs.github.io/nanolize/results/httparse/](https://nvlabs.github.io/nanolize/results/httparse/) |
@@ -60,7 +60,7 @@ Measured across source and configuration files (excluding external `tests/`; tik
 |---|---|---|
 | **Frozen behavior checks** | **22 / 22 pass** | `784` test cases (`14` designed test files + `4` scenario files with `76` cases under `tests/nanolize_contracts/`) |
 | **Installation checks** | **1 / 1 pass** | Crate compiles and checks cleanly via Cargo |
-| **Performance criteria** | Not measured | `performance=off` for the 2026-12-02 benchmark batch |
+| **Performance criteria** | Not measured | The rewrite checks did not measure speed. |
 
 ### 3.2 Project-Page Demo Reference
 
@@ -76,7 +76,7 @@ Measured across source and configuration files (excluding external `tests/`; tik
   - `behavior_obligations_incomplete` / `original_coverage_incomplete` / `current full behavior comparison missing or failed`: `fuzz-targets` (`fuzz/`) could not be tested in the offline run environment because `libfuzzer-sys` was unavailable; per `untested=rewrite`, `fuzz-targets` was rewritten without a runtime behavior check, leaving parent capability `httparse` marked partial.
   - **Carried code join check**: `simd-x86` (`src/simd/avx2.rs`, `sse42.rs`, `runtime.rs`) was kept verbatim; nanolize's static `carried_joins` check was `not_checked` for Rust.
   - **Inline unit tests**: The `99` inline `#[cfg(test)]` unit tests and `6` doctests in upstream `src/lib.rs` were not automatically converted as frozen checks; instead, `18` external contract/scenario test files (`784` cases) were designed and frozen against upstream before rewrite.
-- **No performance checks**: Run executed with `performance=off`.
+- **Performance** — The verification suite did not measure performance.
 
 ---
 
