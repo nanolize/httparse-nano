@@ -29,8 +29,7 @@ A [*nanolize*](https://nvlabs.github.io/nanolize/) rewrite of [`seanmonstar/http
 | **Installation Checks** | **1 / 1 passed** (`cargo build` / library compile & check) |
 | **Performance Criteria** | Not measured (`performance=off`) |
 | **Run Status** | `completed_with_gaps` (see [Section 4](#4-verification-scope--known-gaps)) |
-| **Run Cost & Wall Time** | `$58.73` · `56min` |
-| **Harness & Agent** | *nanolize* (`main@e79de5dd`, v0.8.0) · Claude Fable 5.2 (`effort=high`, `scope=all`, `unattended=on`, `pair=on`, `parallel=on`, `untested=rewrite`) · `2026-12-02` |
+| **Rewrite cost and wall time** | `$58.73` · `56min` |
 | **Interactive Demo** | [nvlabs.github.io/nanolize/results/httparse/](https://nvlabs.github.io/nanolize/results/httparse/) |
 
 ---
@@ -62,7 +61,6 @@ Measured across source and configuration files (excluding external `tests/`; tik
 | **Frozen behavior checks** | **22 / 22 pass** | `784` test cases (`14` designed test files + `4` scenario files with `76` cases under `tests/nanolize_contracts/`) |
 | **Installation checks** | **1 / 1 pass** | Crate compiles and checks cleanly via Cargo |
 | **Performance criteria** | Not measured | `performance=off` for the 2026-12-02 benchmark batch |
-| **Run cost & wall time** | `$58.73` · `56min` | End-to-end *nanolize* rewrite run |
 
 ### 3.2 Project-Page Demo Reference
 
